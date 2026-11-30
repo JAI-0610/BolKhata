@@ -1,0 +1,30 @@
+services:
+  bolkhata:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - BOLKHATA_DB_PATH=/app/backend/data/bolkhata.db
+    volumes:
+      - bolkhata_data:/app/backend/data
+    restart: unless-stopped
+
+  # Optional Cloudflare Tunnel sidecar for custom domain HTTPS hosting:
+  # Run: CLOUDFLARE_TUNNEL_TOKEN=<your-token> docker compose --profile tunnel up --build
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - bolkhata
+    profiles:
+      - tunnel
+    restart: unless-stopped
+
+volumes:
+  bolkhata_data:

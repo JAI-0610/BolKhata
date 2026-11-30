@@ -1,0 +1,22 @@
+{
+  "name": "bolkhata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BolKhata — Real-time Voice AI counter ledger & inventory web app for Indian small businesses",
+  "scripts": {
+    "dev": "concurrently \"python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 3000 --reload\" \"npm run dev --workspace=frontend\"",
+    "build": "npm run build --workspace=frontend",
+    "start": "python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 3000",
+    "test": "vitest run && python3 -m pytest backend/tests -v",
+    "test:py": "python3 -m pytest backend/tests -v",
+    "test:ts": "vitest run"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
